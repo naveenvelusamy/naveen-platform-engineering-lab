@@ -1,5 +1,9 @@
 # Python Fundamentals review
 
+Authentication update: the following records the curriculum revision. The new
+Google login and account-based progress integration supersedes the session-only
+progress behavior described below; see [learning lab auth](learning-lab-auth.md).
+
 Route: `/topics/python-setup`. Branch: `feat/python-fundamentals-chapter-1`.
 Scope: all twelve beginner lessons in Chapter 1. No later chapters were generated.
 
