@@ -12,6 +12,7 @@ export const metadata = {
 const navItems = [
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
+  { label: "Achievements", href: "/#achievements" },
   { label: "Engineering Work", href: "/engineering-work" },
   { label: "Learning Lab", href: "/topics/python-setup" },
   { label: "Writing", href: "/#writing" },

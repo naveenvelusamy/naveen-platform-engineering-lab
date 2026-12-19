@@ -1,10 +1,12 @@
 import Image from "next/image";
 import styles from "./hero.module.css";
+import achievementStyles from "./achievements.module.css";
 import ThemeToggle from "./theme-toggle";
 
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Engineering Work", href: "/engineering-work" },
   { label: "Learning Lab", href: "/topics/python-setup" },
   { label: "Writing", href: "#writing" },
@@ -75,6 +77,50 @@ const skills = skillGroups.flatMap((group) => group.skills);
 const skillMarqueeRows = [
   skills.filter((_, index) => index % 2 === 0),
   skills.filter((_, index) => index % 2 === 1),
+];
+
+const achievements = [
+  {
+    year: "2026",
+    event: "Alegnite Global Hackathon",
+    project: "StackLens",
+    image: "/achievements/alegnite-2026-event-photo.jpg",
+    imageAlt: "Infra Wizards team presenting StackLens at the Alegnite Global Hackathon",
+    imageWidth: 473,
+    imageHeight: 285,
+    imageFit: "cover",
+    category: "AI-based",
+    team: "Team · Infra Wizards",
+    description:
+      "AI-powered incident analysis correlates live metrics, logs, Kubernetes diagnostics, and release history to identify likely causes and recommend evidence-backed fixes.",
+    award: "Best Engineered Solution",
+  },
+  {
+    year: "2024",
+    event: "Alegnite Hackathon",
+    project: "IaC Assistant",
+    image: "/achievements/alegnite-2024-team.jpg",
+    imageAlt: "Infra Wizards team celebrating their Alegnite 2024 hackathon award",
+    imageWidth: 1024,
+    imageHeight: 768,
+    imageFit: "cover",
+    category: "AI-based",
+    team: "Team · Infra Wizards",
+    description:
+      "Infra Wizards presented and demonstrated this AI-powered Infrastructure as Code assistant.",
+    award: "Best Engineered Solution",
+  },
+  {
+    year: "2022",
+    event: "Aeries · Alegeus · January",
+    project: "Spot Award",
+    image: "/achievements/spot-award-certificate-2022.jpg",
+    imageAlt: "Certificate of Appreciation for Naveen Velusamy's January 2022 Spot Award",
+    imageWidth: 1280,
+    imageHeight: 720,
+    imageFit: "contain",
+    description: "Certificate of appreciation for stellar performance.",
+  },
 ];
 
 const experiences = [
@@ -440,10 +486,63 @@ export default function Home() {
             </div>
           </section>
 
+          <section
+            id="achievements"
+            className={achievementStyles.achievementsSection}
+            aria-labelledby="achievements-heading"
+          >
+            <header className={achievementStyles.achievementsHeader}>
+              <p className={achievementStyles.achievementsEyebrow}>
+                Milestones by year
+              </p>
+              <h2 id="achievements-heading">Achievements</h2>
+            </header>
+            <div className={achievementStyles.achievementsGrid}>
+              {achievements.map((achievement) => (
+                <article
+                  className={achievementStyles.achievementCard}
+                  key={achievement.year}
+                >
+                  <Image
+                    className={`${achievementStyles.achievementImage}${achievement.imageFit === "contain" ? ` ${achievementStyles.certificateImage}` : ""}`}
+                    src={achievement.image}
+                    alt={achievement.imageAlt}
+                    width={achievement.imageWidth}
+                    height={achievement.imageHeight}
+                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  />
+                  <div className={achievementStyles.achievementContent}>
+                    <p className={achievementStyles.achievementYear}>
+                      {achievement.year}
+                    </p>
+                    <p className={achievementStyles.achievementMeta}>
+                      {achievement.event}
+                    </p>
+                    <h3>{achievement.project}</h3>
+                    {achievement.category && achievement.team ? (
+                      <div className={achievementStyles.achievementTags}>
+                        <span>{achievement.category}</span>
+                        <span>{achievement.team}</span>
+                      </div>
+                    ) : null}
+                    <p className={achievementStyles.achievementDescription}>
+                      {achievement.description}
+                    </p>
+                    {achievement.award ? (
+                      <p className={achievementStyles.achievementAward}>
+                        {achievement.award}
+                      </p>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <section id="writing" className="writing-section border-b border-[#c8d5e2] py-12">
             <div className="grid gap-8 lg:grid-cols-[0.3fr_0.7fr]">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#247f75]">
-                03 / Writing
+                04 / Writing
               </p>
               <article className="border-l-2 border-[#247f75] py-2 pl-6">
                 <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium uppercase tracking-[0.14em] text-[#247f75]">
@@ -494,7 +593,7 @@ export default function Home() {
           <section id="about" className="py-12">
             <div className="grid gap-8 lg:grid-cols-[0.3fr_0.7fr]">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#247f75]">
-                04 / About
+                05 / About
               </p>
               <p className="max-w-3xl text-lg leading-8 text-[#10243d]">
                 Cloud Platform Engineer with 13+ years of experience across
