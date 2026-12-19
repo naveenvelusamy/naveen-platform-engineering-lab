@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import type { SavedProgress } from "@/lib/learning/progress";
+import { useSavedProgress } from "./use-saved-progress";
 import ThemeToggle from "../../theme-toggle";
 import styles from "./lesson-lab.module.css";
 
@@ -19,17 +21,18 @@ const steps = [...lessons, ...legacyLessons];
 const beginnerIds = new Set(lessons.map((lesson) => lesson.id));
 const starterCode = Object.fromEntries(steps.map((lesson) => [lesson.id, lesson.example]));
 
-export default function LessonLab() {
-  const [activeStepId, setActiveStepId] = useState(steps[0].id);
-  const [completed, setCompleted] = useState<Set<string>>(() => new Set());
+export default function LessonLab({ initialProgress, learnerName, accountId }: { initialProgress: SavedProgress; learnerName: string; accountId: string }) {
+  const { saveStatus, saveChange, retrySave } = useSavedProgress(accountId);
+  const [activeStepId, setActiveStepId] = useState(() => lessons.find((lesson) => !initialProgress.completed.includes(lesson.id))?.id ?? steps[0].id);
+  const [completed, setCompleted] = useState<Set<string>>(() => new Set(initialProgress.completed));
   const [quizChoice, setQuizChoice] = useState<number | null>(null);
   const [quizMessage, setQuizMessage] = useState("");
   const [codeByStep, setCodeByStep] = useState<Record<string, string>>(starterCode);
   const [output, setOutput] = useState("Your program output will appear here.");
   const [runnerStatus, setRunnerStatus] = useState<WorkerStatus>("loading");
   const [pythonVersion, setPythonVersion] = useState("");
-  const [quizPassed, setQuizPassed] = useState<Set<string>>(() => new Set());
-  const [attemptedExercises, setAttemptedExercises] = useState<Set<string>>(() => new Set());
+  const [quizPassed, setQuizPassed] = useState<Set<string>>(() => new Set(initialProgress.quizzes));
+  const [attemptedExercises, setAttemptedExercises] = useState<Set<string>>(() => new Set(initialProgress.practices));
   const [prediction, setPrediction] = useState("");
   const [showExpected, setShowExpected] = useState(false);
   const [observedLessonId, setObservedLessonId] = useState("");
@@ -95,6 +98,7 @@ export default function LessonLab() {
 
   function completeAndContinue() {
     setCompleted((previous) => new Set(previous).add(activeStep.id));
+    saveChange({ kind: "lesson", itemId: activeStep.id, checked: true });
     const nextStep = steps[steps.findIndex((step) => step.id === activeStep.id) + 1];
     if (nextStep && (!beginnerIds.has(activeStep.id) || beginnerIds.has(nextStep.id))) selectStep(nextStep.id);
   }
@@ -159,7 +163,10 @@ export default function LessonLab() {
     if (quizChoice === null) return;
     const correct = quizChoice === activeStep.quiz.answer;
     setQuizMessage(`${correct ? "Correct. " : "Try again. "}${activeStep.quiz.options[quizChoice].explanation}`);
-    if (correct) setQuizPassed((previous) => new Set(previous).add(activeStep.id));
+    if (correct) {
+      setQuizPassed((previous) => new Set(previous).add(activeStep.id));
+      saveChange({ kind: "quiz", itemId: activeStep.id, checked: true });
+    }
   }
 
   function loadExercise(index: number) {
@@ -216,6 +223,14 @@ export default function LessonLab() {
             );
           })}
         </nav>
+        <section className={styles.accountPanel} aria-label="Your learning account">
+          <p>Signed in as {learnerName}</p>
+          <p className={saveStatus === "error" ? styles.saveError : styles.saveNotice} role="status">
+            {saveStatus === "saved" ? "Progress saved to your account" : saveStatus === "saving" ? "Saving progress…" : "Progress is not saved yet. Check your connection and retry. If your session expired or your account changed, reopen the lab after signing in."}
+          </p>
+          {saveStatus === "error" ? <button type="button" className={styles.clearButton} onClick={() => void retrySave()}>Retry saving</button> : null}
+          <form action="/learning/auth/signout" method="post"><button className={styles.clearButton} type="submit">Sign out</button></form>
+        </section>
         <div className={styles.sidebarFooter}>
           <ThemeToggle />
           <span>Theme</span>
@@ -297,6 +312,7 @@ export default function LessonLab() {
                 </details>
                 <details><summary>Expected result (compare after trying)</summary><pre>{exercise.expected}</pre></details>
                 <label><input type="checkbox" checked={attemptedExercises.has(exerciseId)} onChange={(event) => {
+                  saveChange({ kind: "practice", itemId: exerciseId, checked: event.target.checked });
                   setAttemptedExercises((previous) => {
                     const next = new Set(previous);
                     if (event.target.checked) next.add(exerciseId); else next.delete(exerciseId);
@@ -320,7 +336,7 @@ export default function LessonLab() {
           <button className={styles.primaryButton} type="button" disabled={quizChoice === null} onClick={submitQuiz}>Check answer</button>
           {quizMessage ? <p className={styles.quizFeedback} role="status">{quizMessage}</p> : null}
           {teaching ? <section className={styles.learningSection}><h2>What you learned</h2><p>{teaching.recap}</p><ul>{activeStep.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul></section> : null}
-          <p>Practice reviews are your own confirmation, not automatic grading. Progress lasts for this page session.</p>
+          <p>Practice reviews are your own confirmation, not automatic grading. Lesson completion, quiz passes, and exercise reviews are saved to your account. Code and program input stay in this page session.</p>
           <p>Complete both practice reviews and pass this lesson’s quiz to mark it complete.</p>
           <button className={styles.primaryButton} type="button" disabled={runnerStatus === "running" || (!completed.has(activeStep.id) && (!quizPassed.has(activeStep.id) || !activeStep.exercises.every((_, index) => attemptedExercises.has(`${activeStep.id}-${index}`))))} onClick={completeAndContinue}>
             {completed.has(activeStep.id) ? "Lesson complete ✓" : "Mark lesson complete"}

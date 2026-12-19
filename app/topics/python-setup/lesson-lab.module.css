@@ -903,3 +903,37 @@
 .runnerWithInput {
   grid-template-rows: auto minmax(7rem, 1fr) auto auto minmax(4rem, 0.6fr) auto;
 }
+
+.authPage {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.authCard {
+  width: min(100%, 34rem);
+  border: 1px solid var(--lab-border);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  background: var(--lab-panel);
+  line-height: 1.7;
+}
+
+.authCard > * + * { margin-top: 1.2rem; }
+.authCard h1 { font-size: 1.8rem; color: var(--lab-text); }
+.authCard p { color: var(--lab-body); }
+.authCard a { color: var(--lab-accent); }
+.authCard .backLink { display: inline-flex; }
+
+.accountPanel {
+  margin-top: 1rem;
+  border-top: 1px solid var(--lab-border);
+  padding-top: 0.75rem;
+  color: var(--lab-muted);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+.accountPanel p { margin-bottom: 0.4rem; }
+.accountPanel button { margin-right: 0.5rem; }
+.saveNotice { color: var(--lab-accent); }
+.saveError { color: #ffbd8d; }
