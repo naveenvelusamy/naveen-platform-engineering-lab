@@ -45,13 +45,13 @@ function EngineeringVisual({ kind }: { kind: EngineeringVisualKind }) {
     >
       <defs>
         <linearGradient id={`visual-line-${kind}`} x1="32" y1="30" x2="320" y2="170">
-          <stop stopColor="#77B8C0" stopOpacity=".35" />
-          <stop offset=".55" stopColor="#78C0BD" stopOpacity=".9" />
-          <stop offset="1" stopColor="#719FB1" stopOpacity=".35" />
+          <stop stopColor="var(--site-accent-cool)" stopOpacity=".35" />
+          <stop offset=".55" stopColor="var(--site-accent)" stopOpacity=".9" />
+          <stop offset="1" stopColor="var(--site-accent-cool)" stopOpacity=".35" />
         </linearGradient>
         <radialGradient id={`visual-glow-${kind}`}>
-          <stop stopColor="#78C0BD" stopOpacity=".2" />
-          <stop offset="1" stopColor="#78C0BD" stopOpacity="0" />
+          <stop stopColor="var(--site-accent)" stopOpacity=".2" />
+          <stop offset="1" stopColor="var(--site-accent)" stopOpacity="0" />
         </radialGradient>
       </defs>
 

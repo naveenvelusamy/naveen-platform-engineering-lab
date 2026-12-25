@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Safe template for learning lab authentication
 !.env.example
+
+# Local Supabase connection notes may contain credentials
+/supabase/db
