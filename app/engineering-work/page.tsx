@@ -1,22 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import ThemeToggle from "../theme-toggle";
+import ThemeSelector from "../theme-selector";
 import EngineeringWorkContent from "../engineering-work-content";
+import SiteNavigation from "../site-navigation";
 
 export const metadata = {
   title: "Engineering Work | Naveen Velusamy",
   description:
     "Selected cloud platform engineering, infrastructure automation, and Kubernetes reliability work by Naveen Velusamy.",
 };
-
-const navItems = [
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Achievements", href: "/#achievements" },
-  { label: "Engineering Work", href: "/engineering-work" },
-  { label: "Learning Lab", href: "/topics/python-setup" },
-  { label: "Writing", href: "/#writing" },
-];
 
 export default function EngineeringWorkPage() {
   return (
@@ -78,23 +70,11 @@ export default function EngineeringWorkPage() {
                 </svg>
                 <span className="sr-only">LinkedIn</span>
               </a>
-              <ThemeToggle />
+              <ThemeSelector />
             </div>
           </header>
 
-          <nav className="site-nav" aria-label="Main navigation">
-            {navItems.map((item, index) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                aria-current={item.label === "Engineering Work" ? "page" : undefined}
-                className={`site-nav-link${item.label === "Engineering Work" ? " site-nav-link-active" : ""}`}
-              >
-                <span aria-hidden="true">0{index + 1}</span>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <SiteNavigation currentPage="engineering-work" />
 
           <div className="site-content">
             <EngineeringWorkContent />

@@ -1,0 +1,11 @@
+KubeVirt, Istio and OpenTofu icons are unmodified official artwork from
+https://github.com/cncf/artwork, used as links to the respective projects.
+
+OpenTofu artwork is copyright the OpenTofu Authors and is licensed under the
+Mozilla Public License 2.0. The license is in opentofu-license.txt and the
+original source is https://github.com/opentofu/brand-artifacts.
+
+AKS and Azure Monitor icons are from Microsoft's Azure architecture icon set:
+https://learn.microsoft.com/en-us/azure/architecture/icons/
+
+The marks remain trademarks of their respective owners.

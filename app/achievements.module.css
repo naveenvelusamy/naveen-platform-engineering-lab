@@ -62,6 +62,11 @@
   border-bottom: 1px solid var(--site-border);
   background: var(--site-surface-muted);
   object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.achievementCard:hover .achievementImage {
+  transform: scale(1.015);
 }
 
 .certificateImage {
@@ -161,11 +166,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .achievementCard {
+  .achievementCard,
+  .achievementImage {
     transition: none;
   }
 
   .achievementCard:hover {
+    transform: none;
+  }
+
+  .achievementCard:hover .achievementImage {
     transform: none;
   }
 }

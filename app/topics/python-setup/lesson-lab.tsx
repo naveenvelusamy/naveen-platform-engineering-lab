@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { SavedProgress } from "@/lib/learning/progress";
 import { useSavedProgress } from "./use-saved-progress";
-import ThemeToggle from "../../theme-toggle";
+import ThemeSelector from "../../theme-selector";
 import styles from "./lesson-lab.module.css";
 
 import { buildBeginnerPath } from "./content/beginner-path";
@@ -232,7 +232,7 @@ export default function LessonLab({ initialProgress, learnerName, accountId }: {
           <form action="/learning/auth/signout" method="post"><button className={styles.clearButton} type="submit">Sign out</button></form>
         </section>
         <div className={styles.sidebarFooter}>
-          <ThemeToggle />
+          <ThemeSelector />
           <span>Theme</span>
           <Link href="/engineering-work">Engineering work ↗</Link>
         </div>
