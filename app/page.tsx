@@ -444,11 +444,6 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <p className={styles.skillsAttribution}>
-                  The Grafana Labs Marks are trademarks of Grafana Labs, and are
-                  used with Grafana Labs&apos; permission. We are not affiliated
-                  with, endorsed or sponsored by Grafana Labs or its affiliates.
-                </p>
               </section>
             </div>
           </section>
