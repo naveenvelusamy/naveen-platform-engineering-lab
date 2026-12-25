@@ -1,40 +1,21 @@
 .lab {
-  --lab-bg: #0b1117;
-  --lab-panel: #111923;
-  --lab-panel-raised: #151f2a;
-  --lab-border: #263544;
-  --lab-text: #e6edf3;
-  --lab-muted: #9aaaba;
-  --lab-accent: #75d8c8;
-  --lab-body: #b8c6d4;
-  --lab-strong: #e0e9f1;
-  --lab-code: #a8d9d1;
-  --lab-code-bg: #121c26;
+  --lab-bg: var(--background);
+  --lab-panel: var(--site-surface);
+  --lab-panel-raised: var(--site-surface-raised);
+  --lab-border: var(--site-border);
+  --lab-text: var(--site-ink);
+  --lab-muted: var(--site-muted);
+  --lab-accent: var(--site-accent);
+  --lab-body: var(--site-muted);
+  --lab-strong: var(--site-ink);
+  --lab-code: var(--site-accent-cool);
+  --lab-code-bg: color-mix(in srgb, var(--site-accent) 9%, var(--site-surface));
   display: grid;
   min-height: 100svh;
   grid-template-columns: 18rem minmax(0, 1fr);
-  background:
-    radial-gradient(ellipse at 72% 6%, rgba(67, 115, 167, 0.12), transparent 38rem),
-    var(--lab-bg);
+  background: var(--lab-bg);
   color: var(--lab-text);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-:global(html[data-theme="light"]) .lab {
-  --lab-bg: #f1f6fd;
-  --lab-panel: #ffffff;
-  --lab-panel-raised: #eaf1fa;
-  --lab-border: #d2deeb;
-  --lab-text: #1a304b;
-  --lab-muted: #586d84;
-  --lab-accent: #087e83;
-  --lab-body: #435a73;
-  --lab-strong: #213b5b;
-  --lab-code: #08747c;
-  --lab-code-bg: #e7f2f4;
-  background:
-    radial-gradient(ellipse at 72% 6%, rgba(82, 104, 216, 0.1), transparent 38rem),
-    var(--lab-bg);
 }
 
 .sidebar {
@@ -375,7 +356,7 @@
 }
 
 .lessonContent code {
-  border: 1px solid #2b3b49;
+  border: 1px solid var(--lab-border);
   border-radius: 0.3rem;
   padding: 0.1rem 0.32rem;
   background: var(--lab-code-bg);
@@ -406,7 +387,7 @@
   border-left: 2px solid var(--lab-accent);
   border-radius: 0 0.5rem 0.5rem 0;
   padding: 0.8rem 1rem;
-  background: rgba(117, 216, 200, 0.055);
+  background: color-mix(in srgb, var(--lab-accent) 6%, transparent);
 }
 
 .callout strong {
@@ -425,7 +406,7 @@
   border-radius: 0.5rem;
   padding: 0.55rem 0.85rem;
   background: var(--lab-accent);
-  color: #07171a;
+  color: var(--site-accent-contrast);
   font-size: 0.72rem;
   font-weight: 750;
   cursor: pointer;
@@ -434,7 +415,7 @@
 
 .primaryButton:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #91e7d7;
+  background: color-mix(in srgb, var(--lab-accent) 86%, white);
 }
 
 .primaryButton:disabled {
@@ -483,7 +464,7 @@
   border: 1px solid var(--lab-border);
   border-radius: 0.6rem;
   padding: 0.75rem;
-  color: #c7d2dd;
+  color: var(--lab-body);
   font-size: 0.8rem;
   line-height: 1.5;
   cursor: pointer;
@@ -491,20 +472,20 @@
 
 .quizSelected {
   border-color: color-mix(in srgb, var(--lab-accent) 65%, var(--lab-border));
-  background: rgba(117, 216, 200, 0.07);
+  background: color-mix(in srgb, var(--lab-accent) 8%, transparent);
 }
 
 .radioMark {
   width: 1rem;
   height: 1rem;
   flex: none;
-  border: 1px solid #64778b;
+  border: 1px solid var(--lab-border);
   border-radius: 50%;
 }
 
 .quizOption input:checked + .radioMark {
   border: 4px solid var(--lab-accent);
-  background: #102027;
+  background: var(--lab-panel-raised);
 }
 
 .quizFeedback,
@@ -563,7 +544,7 @@
   height: 0.45rem;
   border-radius: 50%;
   background: var(--lab-accent);
-  box-shadow: 0 0 0.65rem rgba(117, 216, 200, 0.5);
+  box-shadow: 0 0 0.65rem color-mix(in srgb, var(--lab-accent) 50%, transparent);
 }
 
 .clearButton {
@@ -623,8 +604,8 @@
   border: 0;
   border-bottom: 1px solid var(--lab-border);
   padding: 0.75rem 1.1rem;
-  background: #0c131b;
-  color: #d2e2e9;
+  background: var(--lab-code-bg);
+  color: var(--lab-text);
   font-family: var(--font-mono);
   font-size: 0.73rem;
   line-height: 1.65;
@@ -654,7 +635,7 @@
   max-height: 12rem;
   padding: 0.6rem 1.1rem;
   background: color-mix(in srgb, var(--lab-bg) 80%, black);
-  color: #b8d6c9;
+  color: var(--lab-code);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   line-height: 1.65;
@@ -917,6 +898,13 @@
   padding: clamp(1.25rem, 5vw, 3rem);
   background: var(--lab-panel);
   line-height: 1.7;
+}
+
+.authControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .authCard > * + * { margin-top: 1.2rem; }

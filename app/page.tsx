@@ -1,16 +1,10 @@
 import Image from "next/image";
 import styles from "./hero.module.css";
 import achievementStyles from "./achievements.module.css";
-import ThemeToggle from "./theme-toggle";
-
-const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Engineering Work", href: "/engineering-work" },
-  { label: "Learning Lab", href: "/topics/python-setup" },
-  { label: "Writing", href: "#writing" },
-];
+import ThemeSelector from "./theme-selector";
+import SiteNavigation from "./site-navigation";
+import PersonalProjects from "./personal-projects";
+import { personalProjects } from "../lib/personal-projects";
 
 const credentials = [
   {
@@ -45,6 +39,7 @@ const skillGroups = [
       { name: "Kubernetes" },
       { name: "AKS" },
       { name: "KubeVirt" },
+      { name: "Docker" },
       { name: "Helm" },
       { name: "Istio" },
     ],
@@ -55,6 +50,7 @@ const skillGroups = [
       { name: "Terraform" },
       { name: "OpenTofu" },
       { name: "Azure DevOps" },
+      { name: "GitHub Actions" },
       { name: "Ansible" },
       { name: "Jenkins" },
       { name: "Python" },
@@ -64,6 +60,7 @@ const skillGroups = [
     title: "Systems & observability",
     skills: [
       { name: "Linux" },
+      { name: "PostgreSQL" },
       { name: "Prometheus" },
       { name: "Grafana" },
       { name: "Mimir" },
@@ -73,7 +70,43 @@ const skillGroups = [
   },
 ];
 
-const skills = skillGroups.flatMap((group) => group.skills);
+const skillIcons: Record<string, string> = {
+  Azure: "/images/technologies/azure.svg",
+  AWS: "/images/technologies/amazonwebservices.svg",
+  Kubernetes: "/images/technologies/kubernetes.svg",
+  AKS: "/images/technologies/aks.svg",
+  KubeVirt: "/images/technologies/kubevirt.svg",
+  Docker: "/images/technologies/docker.svg",
+  Helm: "/images/technologies/helm.svg",
+  Istio: "/images/technologies/istio.svg",
+  Terraform: "/images/technologies/terraform.svg",
+  OpenTofu: "/images/technologies/opentofu.svg",
+  "Azure DevOps": "/images/technologies/azuredevops.svg",
+  "GitHub Actions": "/images/technologies/githubactions.svg",
+  Ansible: "/images/technologies/ansible.svg",
+  Jenkins: "/images/technologies/jenkins.svg",
+  Python: "/images/technologies/python.svg",
+  Linux: "/images/technologies/linux.png",
+  PostgreSQL: "/images/technologies/postgresql.svg",
+  Prometheus: "/images/technologies/prometheus.svg",
+  Grafana: "/images/technologies/grafana.svg",
+  Mimir: "/images/technologies/mimir.png",
+  "Azure Monitor": "/images/technologies/azure-monitor.svg",
+};
+
+const skillIconLinks: Record<string, string> = {
+  KubeVirt: "https://kubevirt.io/",
+  Istio: "https://istio.io/",
+  OpenTofu: "https://opentofu.org/",
+};
+
+const skills = skillGroups
+  .flatMap((group) => group.skills)
+  .map((skill) => ({
+    ...skill,
+    icon: skillIcons[skill.name],
+    iconLink: skillIconLinks[skill.name],
+  }));
 const skillMarqueeRows = [
   skills.filter((_, index) => index % 2 === 0),
   skills.filter((_, index) => index % 2 === 1),
@@ -297,22 +330,10 @@ export default function Home() {
             </div>
           </header>
 
-          <nav className="site-nav" aria-label="Main navigation">
-            {navItems.map((item, index) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`site-nav-link${index === 0 ? " site-nav-link-active" : ""}`}
-              >
-                <span aria-hidden="true">0{index + 1}</span>
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <SiteNavigation />
         <div className="site-content">
           <section className={`site-hero ${styles.hero} relative overflow-hidden`}>
             <div className={styles.heroGrid} aria-hidden="true" />
-            <div className={styles.heroGlow} aria-hidden="true" />
 
             <div className={`${styles.heroLayout} relative w-full`}>
               <div className={styles.copy}>
@@ -388,9 +409,32 @@ export default function Home() {
                           >
                             {rowSkills.map((skill) => (
                               <li
-                                className={styles.skillCard}
+                                className={`${styles.skillCard}${skill.icon ? ` ${styles.skillCardWithIcon}` : ""}`}
                                 key={skill.name}
                               >
+                                {skill.icon && skill.iconLink ? (
+                                  <a
+                                    href={skill.iconLink}
+                                    aria-label={`${skill.name} official website`}
+                                    tabIndex={isDuplicate ? -1 : undefined}
+                                  >
+                                    <Image
+                                      className={styles.skillLogo}
+                                      src={skill.icon}
+                                      alt=""
+                                      width={24}
+                                      height={24}
+                                    />
+                                  </a>
+                                ) : skill.icon ? (
+                                  <Image
+                                    className={styles.skillLogo}
+                                    src={skill.icon}
+                                    alt=""
+                                    width={24}
+                                    height={24}
+                                  />
+                                ) : null}
                                 {skill.name}
                               </li>
                             ))}
@@ -539,10 +583,12 @@ export default function Home() {
             </div>
           </section>
 
+          <PersonalProjects projects={personalProjects} />
+
           <section id="writing" className="writing-section border-b border-[#c8d5e2] py-12">
             <div className="grid gap-8 lg:grid-cols-[0.3fr_0.7fr]">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#247f75]">
-                04 / Writing
+                07 / Writing
               </p>
               <article className="border-l-2 border-[#247f75] py-2 pl-6">
                 <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium uppercase tracking-[0.14em] text-[#247f75]">
@@ -593,7 +639,7 @@ export default function Home() {
           <section id="about" className="py-12">
             <div className="grid gap-8 lg:grid-cols-[0.3fr_0.7fr]">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#247f75]">
-                05 / About
+                01 / About
               </p>
               <p className="max-w-3xl text-lg leading-8 text-[#10243d]">
                 Cloud Platform Engineer with 13+ years of experience across
@@ -627,7 +673,7 @@ export default function Home() {
                 >
                   GitHub
                 </a>
-                <ThemeToggle />
+                <ThemeSelector />
               </div>
             </div>
           </footer>

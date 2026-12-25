@@ -1,0 +1,210 @@
+.projectsSection {
+  min-width: 0;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.projectsHeader {
+  margin-bottom: 1.25rem;
+}
+
+.projectsEyebrow {
+  color: var(--site-accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projectsHeader h2 {
+  margin-top: 0.5rem;
+  color: var(--site-ink);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.projectList {
+  border-top: 1px solid var(--site-border);
+}
+
+.project {
+  min-width: 0;
+  border-bottom: 1px solid var(--site-border);
+  padding-block: 1rem;
+}
+
+.projectHeader {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.projectLogo {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.55rem;
+  transition: transform 180ms ease;
+}
+
+.project:hover .projectLogo {
+  transform: scale(1.04);
+}
+
+.projectTitle {
+  min-width: 0;
+}
+
+.projectTitle h3 {
+  color: var(--site-ink);
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.projectTitle p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+  color: var(--site-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.projectTitle p span:first-child {
+  color: var(--site-accent);
+  font-weight: 600;
+}
+
+.projectToggle {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  color: var(--site-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.projectToggle:hover,
+.projectToggle:focus-visible {
+  border-color: var(--site-border);
+  background: var(--site-surface-raised);
+  color: var(--site-accent);
+}
+
+.projectToggle:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
+.projectToggleIcon {
+  width: 1rem;
+  color: var(--site-accent);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.projectDescription {
+  max-width: 58rem;
+  margin: 0.75rem 0 0 3.6rem;
+  color: var(--site-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.projectDetails {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-left: 3.6rem;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms ease,
+    opacity 180ms ease,
+    margin-top 220ms ease;
+}
+
+.projectDetailsOpen {
+  grid-template-rows: 1fr;
+  margin-top: 0.85rem;
+  opacity: 1;
+}
+
+.projectDetailsInner {
+  display: grid;
+  min-height: 0;
+  gap: 0.85rem;
+  overflow: hidden;
+}
+
+.projectDetailGroup h4 {
+  color: var(--site-ink);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.projectTechnologies,
+.projectFeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.4rem;
+  color: var(--site-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.projectTechnologies li + li::before {
+  margin-right: 0.9rem;
+  color: var(--site-accent);
+  content: "·";
+}
+
+.projectFeatures li::before {
+  margin-right: 0.45rem;
+  color: var(--site-accent);
+  content: "—";
+}
+
+@media (max-width: 639px) {
+  .projectHeader {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  .projectToggle {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -0.3rem;
+    margin-left: -0.5rem;
+  }
+
+  .projectDescription,
+  .projectDetails {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectLogo,
+  .projectToggle,
+  .projectDetails {
+    transition: none;
+  }
+
+  .project:hover .projectLogo {
+    transform: none;
+  }
+}
